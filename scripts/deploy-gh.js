@@ -17,15 +17,15 @@ if (fs.existsSync(distGit)) {
 console.log('Deploying Groom-side wedding invitation to GitHub Pages (gh-pages branch)...')
 
 try {
-  const remoteUrl = execSync('git config --get remote.origin.url', { encoding: 'utf8' }).trim()
+  const remoteUrl = execSync('git -c safe.directory=* config --get remote.origin.url', { encoding: 'utf8' }).trim()
 
   execSync('git init', { cwd: distPath, stdio: 'pipe' })
-  execSync('git checkout -b gh-pages', { cwd: distPath, stdio: 'pipe' })
-  execSync('git add -A', { cwd: distPath, stdio: 'pipe' })
-  execSync('git commit -m "Deploy Jigar & Henal wedding invitation"', { cwd: distPath, stdio: 'pipe' })
+  execSync('git -c safe.directory=* checkout -b gh-pages', { cwd: distPath, stdio: 'pipe' })
+  execSync('git -c safe.directory=* add -A', { cwd: distPath, stdio: 'pipe' })
+  execSync('git -c safe.directory=* commit -m "Deploy Jigar & Henal wedding invitation"', { cwd: distPath, stdio: 'pipe' })
 
   console.log(`Pushing to ${remoteUrl.replace(/:[^@]+@/, ':***@')}...`)
-  execSync(`git push -f "${remoteUrl}" gh-pages`, { cwd: distPath, stdio: 'inherit' })
+  execSync(`git -c safe.directory=* push -f "${remoteUrl}" gh-pages`, { cwd: distPath, stdio: 'inherit' })
 
   fs.rmSync(distGit, { recursive: true, force: true })
   console.log('Successfully deployed to gh-pages branch!')
