@@ -77,13 +77,6 @@ export default function FunctionsSlider({ events = [], t, lang }) {
               decoding="async"
               className="w-full h-full object-cover object-center"
             />
-            {current.attire && (
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-4">
-                <span className="px-3 py-1 rounded-full bg-black/45 text-white text-xs font-medium border border-white/25">
-                  {current.attire}
-                </span>
-              </div>
-            )}
           </div>
 
           {/* Ceremony Details Card */}

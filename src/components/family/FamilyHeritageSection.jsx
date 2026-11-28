@@ -52,7 +52,7 @@ export default function FamilyHeritageSection({ t }) {
                 </li>
                 <li>• શ્રી જગદીશભાઈ અંબાવીભાઈ માકડિયા</li>
                 <li className="pl-4 text-xs sm:text-sm text-[#2B1F1D]/80">
-                  અ.સૌ. પ્રફુલ્લાબેન જગદીશભાઈ માકડિયા
+                  અ.સૌ. પ્રફુલાબેન જગદીશભાઈ માકડિયા
                 </li>
               </ul>
             </div>
