@@ -17,7 +17,7 @@ export const initialWeddingContent = {
   timezone: 'Asia/Kolkata',
   venue_name: 'ઓલ ગુજરાત રીસર્જન્ટ ટ્રસ્ટ (All Gujarat Resurgent Trust)',
   venue_address: 'ડી-૫૯, ડાયમંડ પાર્ક, જી.આઈ.ડી.સી., નેશનલ હાઈવે - ૮, નરોડા, અમદાવાદ - ૩૮૨૩૩૦',
-  directions_url: 'https://maps.google.com/?q=23.0805,72.6582',
+  directions_url: 'https://maps.app.goo.gl/iqH6dFzeF53yfqwG8',
   contact_email: 'makadiya@example.com',
   contact_phone: '+91 98247 13844',
   footer_text: 'શુભ વિવાહ · ૧૩ ડિસેમ્બર ૨૦૨૬ · જીગર અને હેનલ',

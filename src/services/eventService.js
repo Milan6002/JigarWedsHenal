@@ -48,10 +48,10 @@ export const defaultEvents = [
     end_iso: '2026-12-12T23:59:00+05:30',
     venue_name: 'ઓલ ગુજરાત રીસર્જન્ટ ટ્રસ્ટ (Naroda)',
     venue_address: 'ડી-૫૯, ડાયમંડ પાર્ક, જી.આઈ.ડી.સી., નેશનલ હાઈવે - ૮, નરોડા, અમદાવાદ - ૩૮૨૩૩૦',
-    lat: 23.0805,
-    lng: 72.6582,
-    map_url: 'https://maps.google.com/?q=23.0805,72.6582',
-    directions_url: 'https://maps.google.com/?q=23.0805,72.6582',
+    lat: 23.0975082,
+    lng: 72.6667295,
+    map_url: 'https://maps.app.goo.gl/iqH6dFzeF53yfqwG8',
+    directions_url: 'https://maps.app.goo.gl/iqH6dFzeF53yfqwG8',
     attire: 'Chaniya Choli & Kurta Pajama with Dandiya',
     image: '/images/palace/Wedding-Corridor.webp',
     icon_name: 'Music',
@@ -102,10 +102,10 @@ export const defaultEvents = [
     end_iso: '2026-12-13T13:30:00+05:30',
     venue_name: 'ઓલ ગુજરાત રીસર્જન્ટ ટ્રસ્ટ (Naroda)',
     venue_address: 'ડી-૫૯, ડાયમંડ પાર્ક, જી.આઈ.ડી.સી., નેશનલ હાઈવે - ૮, નરોડા, અમદાવાદ - ૩૮૨૩૩૦',
-    lat: 23.0805,
-    lng: 72.6582,
-    map_url: 'https://maps.google.com/?q=23.0805,72.6582',
-    directions_url: 'https://maps.google.com/?q=23.0805,72.6582',
+    lat: 23.0975082,
+    lng: 72.6667295,
+    map_url: 'https://maps.app.goo.gl/iqH6dFzeF53yfqwG8',
+    directions_url: 'https://maps.app.goo.gl/iqH6dFzeF53yfqwG8',
     attire: 'Traditional Wedding Pithi & Panetar',
     image: '/images/palace/Ornate-Pastel-Palace-Archway.webp',
     icon_name: 'Heart',
@@ -129,10 +129,10 @@ export const defaultEvents = [
     end_iso: '2026-12-13T16:00:00+05:30',
     venue_name: 'ઓલ ગુજરાત રીસર્જન્ટ ટ્રસ્ટ (Naroda)',
     venue_address: 'ડી-૫૯, ડાયમંડ પાર્ક, જી.આઈ.ડી.સી., નેશનલ હાઈવે - ૮, નરોડા, અમદાવાદ - ૩૮૨૩૩૦',
-    lat: 23.0805,
-    lng: 72.6582,
-    map_url: 'https://maps.google.com/?q=23.0805,72.6582',
-    directions_url: 'https://maps.google.com/?q=23.0805,72.6582',
+    lat: 23.0975082,
+    lng: 72.6667295,
+    map_url: 'https://maps.app.goo.gl/iqH6dFzeF53yfqwG8',
+    directions_url: 'https://maps.app.goo.gl/iqH6dFzeF53yfqwG8',
     attire: 'Festive Royal Ensemble',
     image: '/images/palace/Romantic-Palace-Terrace-by-the-Lake.webp',
     icon_name: 'Utensils',
@@ -215,6 +215,11 @@ function normalizeEvent(evt, index = 0) {
   const startIso = evt.start_iso || (evt.event_date ? `${evt.event_date}T${convertTo24Hr(evt.start_time)}:00+05:30` : preset.start_iso)
   const endIso = evt.end_iso || (evt.event_date && cleanEndTime ? `${evt.event_date}T${convertTo24Hr(cleanEndTime)}:00+05:30` : startIso)
 
+  const rawUrl = evt.map_url || evt.directions_url || preset.map_url
+  const resolvedUrl = rawUrl && rawUrl.includes('23.0805')
+    ? 'https://maps.app.goo.gl/iqH6dFzeF53yfqwG8'
+    : rawUrl
+
   return {
     ...evt,
     title: evt.title || `${titleGu} (${titleEn})`,
@@ -227,8 +232,8 @@ function normalizeEvent(evt, index = 0) {
     time_display_en: evt.time_display_en || timeRange || preset.time_display_en,
     start_iso: startIso,
     end_iso: endIso,
-    map_url: evt.map_url || evt.directions_url || preset.map_url,
-    directions_url: evt.directions_url || evt.map_url || preset.directions_url,
+    map_url: resolvedUrl,
+    directions_url: resolvedUrl,
     image: evt.image || preset.image,
     attire: evt.attire || preset.attire,
     display_order: evt.display_order ?? evt.sort_order ?? index + 1,

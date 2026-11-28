@@ -19,7 +19,7 @@ CREATE TABLE IF NOT EXISTS public.wedding_content (
     timezone TEXT NOT NULL DEFAULT 'Asia/Kolkata',
     venue_name TEXT NOT NULL DEFAULT 'ઓલ ગુજરાત રીસર્જન્ટ ટ્રસ્ટ (All Gujarat Resurgent Trust)',
     venue_address TEXT NOT NULL DEFAULT 'ડી-૫૯, ડાયમંડ પાર્ક, જી.આઈ.ડી.સી., નેશનલ હાઈવે - ૮, નરોડા, અમદાવાદ - ૩૮૨૩૩૦',
-    directions_url TEXT DEFAULT 'https://maps.google.com/?q=23.0805,72.6582',
+    directions_url TEXT DEFAULT 'https://maps.app.goo.gl/iqH6dFzeF53yfqwG8',
     contact_email TEXT DEFAULT 'makadiya@example.com',
     contact_phone TEXT DEFAULT '+91 98247 13844',
     footer_text TEXT DEFAULT 'શુભ વિવાહ · ૧૩ ડિસેમ્બર ૨૦૨૬ · જીગર અને હેનલ',

@@ -22,7 +22,7 @@ CREATE TABLE IF NOT EXISTS public.groom_wedding_content (
     timezone TEXT NOT NULL DEFAULT 'Asia/Kolkata',
     venue_name TEXT NOT NULL DEFAULT 'ઓલ ગુજરાત રીસર્જન્ટ ટ્રસ્ટ (All Gujarat Resurgent Trust)',
     venue_address TEXT NOT NULL DEFAULT 'ડી-૫૯, ડાયમંડ પાર્ક, જી.આઈ.ડી.સી., નેશનલ હાઈવે - ૮, નરોડા, અમદાવાદ - ૩૮૨૩૩૦',
-    directions_url TEXT DEFAULT 'https://maps.google.com/?q=23.0805,72.6582',
+    directions_url TEXT DEFAULT 'https://maps.app.goo.gl/iqH6dFzeF53yfqwG8',
     contact_email TEXT DEFAULT 'makadiya@example.com',
     contact_phone TEXT DEFAULT '+91 98247 13844',
     footer_text TEXT DEFAULT 'શુભ વિવાહ · ૧૩ ડિસેમ્બર ૨૦૨૬ · જીગર અને હેનલ',
@@ -179,7 +179,7 @@ INSERT INTO public.groom_wedding_content (
     'Asia/Kolkata',
     'ઓલ ગુજરાત રીસર્જન્ટ ટ્રસ્ટ (All Gujarat Resurgent Trust)',
     'ડી-૫૯, ડાયમંડ પાર્ક, જી.આઈ.ડી.સી., નેશનલ હાઈવે - ૮, નરોડા, અમદાવાદ - ૩૮૨૩૩૦',
-    'https://maps.google.com/?q=23.0805,72.6582',
+    'https://maps.app.goo.gl/iqH6dFzeF53yfqwG8',
     'makadiya@example.com',
     '+91 98247 13844',
     'શુભ વિવાહ · ૧૩ ડિસેમ્બર ૨૦૨૬ · જીગર અને હેનલ',
@@ -204,10 +204,10 @@ DELETE FROM public.groom_wedding_events;
 INSERT INTO public.groom_wedding_events (title, description, event_date, start_time, end_time, venue_name, venue_address, directions_url, icon_name, display_order, is_active)
 VALUES
     ('મંડપ મુહૂર્ત (Mandap Muhurat)', 'અમારા કુળદેવી શ્રી ઉમિયા માતાજી અને શ્રી નાથજી બાવાની અસીમ કૃપા સાથે મંડપ સ્થાપના.', '2026-12-12', '08:30 AM', '11:00 AM', 'અવસરનું આંગણું (Residence)', 'ઇ-૧, શિખર એપાર્ટમેન્ટ, જીવીબા સ્કુલ ની બાજુમાં, ઘોડાસર, અમદાવાદ-૩૮૦૦૫૦', 'https://maps.google.com/?q=22.9865,72.6074', 'Sparkles', 1, true),
-    ('રાસ - ગરબા (Raas - Garba)', 'સ્નેહીજનો સંગાથે ઢોલના તાલે પારંપરિક દાંડિયા રાસ અને સંગીતની રમઝટ.', '2026-12-12', '08:00 PM', '11:59 PM', 'ઓલ ગુજરાત રીસર્જન્ટ ટ્રસ્ટ (Naroda)', 'ડી-૫૯, ડાયમંડ પાર્ક, જી.આઈ.ડી.સી., નેશનલ હાઈવે - ૮, નરોડા, અમદાવાદ - ૩૮૨૩૩૦', 'https://maps.google.com/?q=23.0805,72.6582', 'Music', 2, true),
+    ('રાસ - ગરબા (Raas - Garba)', 'સ્નેહીજનો સંગાથે ઢોલના તાલે પારંપરિક દાંડિયા રાસ અને સંગીતની રમઝટ.', '2026-12-12', '08:00 PM', '11:59 PM', 'ઓલ ગુજરાત રીસર્જન્ટ ટ્રસ્ટ (Naroda)', 'ડી-૫૯, ડાયમંડ પાર્ક, જી.આઈ.ડી.સી., નેશનલ હાઈવે - ૮, નરોડા, અમદાવાદ - ૩૮૨૩૩૦', 'https://maps.app.goo.gl/iqH6dFzeF53yfqwG8', 'Music', 2, true),
     ('જાન પ્રસ્થાન (Jaan Prasthan)', 'વરરાજાની ભવ્ય જાનનું ઘોડાસર નિવાસસ્થાનેથી ઢોલ-નગારા અને પુષ્પવૃષ્ટિ સાથે પ્રસ્થાન.', '2026-12-13', '08:30 AM', '10:00 AM', 'અવસરનું આંગણું (Departure from Residence)', 'ઇ-૧, શિખર એપાર્ટમેન્ટ, જીવીબા સ્કુલ ની બાજુમાં, ઘોડાસર, અમદાવાદ-૩૮૦૦૫૦', 'https://maps.google.com/?q=22.9865,72.6074', 'Sun', 3, true),
-    ('હસ્ત મેળાપ (Hasta Melap - Wedding Ceremony)', 'અગ્નિદેવની સાક્ષીએ સાજન-માજન ના સથવારે વૈદિક મંત્રોચ્ચાર સાથે પવિત્ર લગ્ન સંસ્કાર.', '2026-12-13', '11:00 AM', '01:30 PM', 'ઓલ ગુજરાત રીસર્જન્ટ ટ્રસ્ટ (Naroda)', 'ડી-૫૯, ડાયમંડ પાર્ક, જી.આઈ.ડી.સી., નેશનલ હાઈવે - ૮, નરોડા, અમદાવાદ - ૩૮૨૩૩૦', 'https://maps.google.com/?q=23.0805,72.6582', 'Heart', 4, true),
-    ('ભોજન સમારંભ (Bhojan Samarambh - Grand Feast)', 'નવદંપતિને આશીર્વાદ સહ પારંપરિક સ્વાદિષ્ટ ભોજન સમારંભ.', '2026-12-13', '12:00 PM', '04:00 PM', 'ઓલ ગુજરાત રીસર્જન્ટ ટ્રસ્ટ (Naroda)', 'ડી-૫૯, ડાયમંડ પાર્ક, જી.આઈ.ડી.સી., નેશનલ હાઈવે - ૮, નરોડા, અમદાવાદ - ૩૮૨૩૩૦', 'https://maps.google.com/?q=23.0805,72.6582', 'Utensils', 5, true);
+    ('હસ્ત મેળાપ (Hasta Melap - Wedding Ceremony)', 'અગ્નિદેવની સાક્ષીએ સાજન-માજન ના સથવારે વૈદિક મંત્રોચ્ચાર સાથે પવિત્ર લગ્ન સંસ્કાર.', '2026-12-13', '11:00 AM', '01:30 PM', 'ઓલ ગુજરાત રીસર્જન્ટ ટ્રસ્ટ (Naroda)', 'ડી-૫૯, ડાયમંડ પાર્ક, જી.આઈ.ડી.સી., નેશનલ હાઈવે - ૮, નરોડા, અમદાવાદ - ૩૮૨૩૩૦', 'https://maps.app.goo.gl/iqH6dFzeF53yfqwG8', 'Heart', 4, true),
+    ('ભોજન સમારંભ (Bhojan Samarambh - Grand Feast)', 'નવદંપતિને આશીર્વાદ સહ પારંપરિક સ્વાદિષ્ટ ભોજન સમારંભ.', '2026-12-13', '12:00 PM', '04:00 PM', 'ઓલ ગુજરાત રીસર્જન્ટ ટ્રસ્ટ (Naroda)', 'ડી-૫૯, ડાયમંડ પાર્ક, જી.આઈ.ડી.સી., નેશનલ હાઈવે - ૮, નરોડા, અમદાવાદ - ૩૮૨૩૩૦', 'https://maps.app.goo.gl/iqH6dFzeF53yfqwG8', 'Utensils', 5, true);
 
 DELETE FROM public.groom_gallery_photos;
 

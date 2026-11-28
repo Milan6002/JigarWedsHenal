@@ -17,7 +17,7 @@ export default function EventsPage() {
     end_time: '',
     venue_name: 'ઓલ ગુજરાત રીસર્જન્ટ ટ્રસ્ટ (Naroda)',
     venue_address: 'ડી-૫૯, ડાયમંડ પાર્ક, જી.આઈ.ડી.સી., નેશનલ હાઈવે - ૮, નરોડા, અમદાવાદ - ૩૮૨૩૩૦',
-    directions_url: 'https://maps.google.com/?q=23.0805,72.6582',
+    directions_url: 'https://maps.app.goo.gl/iqH6dFzeF53yfqwG8',
     icon_name: 'Heart',
     display_order: events.length + 1,
     is_active: true

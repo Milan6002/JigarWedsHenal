@@ -30,7 +30,7 @@ export default function VenueSection({ t }) {
             style={{ border: 0, pointerEvents: mapInteractive ? 'auto' : 'none' }}
             loading="lazy"
             allowFullScreen
-            src="https://www.openstreetmap.org/export/embed.html?bbox=72.5800%2C22.9600%2C72.6800%2C23.1000&layer=mapnik&marker=23.0805%2C72.6582"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=72.6517%2C23.0875%2C72.6817%2C23.1075&layer=mapnik&marker=23.0975082%2C72.6667295"
           />
           <div className="absolute top-3 left-3 bg-[#8B3A4B]/95 text-white text-xs font-semibold px-3 py-1.5 rounded-full shadow-md flex items-center gap-1.5 pointer-events-none">
             <MapPin className="w-3.5 h-3.5 text-[#E6CA85]" />
@@ -62,7 +62,7 @@ export default function VenueSection({ t }) {
               {t.venueMap.weddingVenueAddress}
             </p>
             <a
-              href="https://maps.google.com/?q=23.0805,72.6582"
+              href="https://maps.app.goo.gl/iqH6dFzeF53yfqwG8"
               target="_blank"
               rel="noreferrer"
               className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8B3A4B] mt-3 hover:underline"
