@@ -1,4 +1,5 @@
 import { supabase, isSupabaseConfigured } from '../lib/supabaseClient'
+import { toGujaratiNumerals } from '../lib/dateTime'
 
 const STORAGE_KEY = 'rp_events'
 
@@ -152,33 +153,119 @@ function convertTo24Hr(timeStr) {
   return `${String(hours).padStart(2, '0')}:${minutes}`
 }
 
+function findDefaultMatch(evt, index) {
+  const titleLower = String(evt.title || '').toLowerCase()
+  const byTitle = defaultEvents.find((d) =>
+    titleLower.includes(d.title_en.split(' ')[0].toLowerCase()) ||
+    titleLower.includes(d.title_gu)
+  )
+  if (byTitle) return byTitle
+
+  const orderIdx = Number(evt.display_order) - 1
+  if (orderIdx >= 0 && orderIdx < defaultEvents.length) return defaultEvents[orderIdx]
+
+  return defaultEvents[index % defaultEvents.length]
+}
+
+function formatDateEn(dateStr) {
+  if (!dateStr) return '13th December 2026'
+  const date = new Date(`${dateStr}T11:00:00+05:30`)
+  if (Number.isNaN(date.getTime())) return dateStr
+  return new Intl.DateTimeFormat('en-IN', {
+    weekday: 'long',
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'Asia/Kolkata'
+  }).format(date)
+}
+
+function formatDateGu(dateStr) {
+  if (!dateStr) return 'તા. ૧૩-૧૨-૨૦૨૬'
+  const parts = String(dateStr).split('-')
+  if (parts.length !== 3) return dateStr
+  const [y, m, d] = parts
+  const date = new Date(`${dateStr}T11:00:00+05:30`)
+  const weekdaysGu = ['રવિવાર', 'સોમવાર', 'મંગળવાર', 'બુધવાર', 'ગુરુવાર', 'શુક્રવાર', 'શનિવાર']
+  const dayName = Number.isNaN(date.getTime()) ? '' : `, ${weekdaysGu[date.getDay()]}`
+  return `તા. ${toGujaratiNumerals(`${d}-${m}-${y}`)}${dayName}`
+}
+
+function splitTitle(rawTitle) {
+  const str = String(rawTitle || '').trim()
+  const match = str.match(/^(.+?)\s*\(([^)]+)\)\s*$/)
+  if (match) {
+    return { gu: match[1].trim(), en: match[2].trim() }
+  }
+  return { gu: str, en: str }
+}
+
 /**
  * Normalizes events from Supabase or localStorage so FunctionsSlider and Admin work identically
  */
 function normalizeEvent(evt, index = 0) {
-  const titleGu = evt.title_gu || evt.title || 'માંગલિક પ્રસંગ'
-  const titleEn = evt.title_en || evt.title || 'Ceremony'
-  const startIso = evt.start_iso || (evt.event_date ? `${evt.event_date}T${convertTo24Hr(evt.start_time)}:00+05:30` : '2026-12-13T11:00:00+05:30')
-  const endIso = evt.end_iso || (evt.event_date && evt.end_time ? `${evt.event_date}T${convertTo24Hr(evt.end_time)}:00+05:30` : startIso)
+  const preset = findDefaultMatch(evt, index)
+  const parsedTitle = splitTitle(evt.title)
+  const titleGu = evt.title_gu || parsedTitle.gu || preset.title_gu
+  const titleEn = evt.title_en || parsedTitle.en || preset.title_en
+
+  const cleanEndTime = evt.end_time ? String(evt.end_time).trim() : ''
+  const timeRange = cleanEndTime ? `${evt.start_time} – ${cleanEndTime}` : evt.start_time
+
+  const startIso = evt.start_iso || (evt.event_date ? `${evt.event_date}T${convertTo24Hr(evt.start_time)}:00+05:30` : preset.start_iso)
+  const endIso = evt.end_iso || (evt.event_date && cleanEndTime ? `${evt.event_date}T${convertTo24Hr(cleanEndTime)}:00+05:30` : startIso)
 
   return {
     ...evt,
     title: evt.title || `${titleGu} (${titleEn})`,
     title_gu: titleGu,
     title_en: titleEn,
-    date_display: evt.date_display || evt.event_date || '૧૩-૧૨-૨૦૨૬',
-    date_display_en: evt.date_display_en || evt.event_date || '13th December 2026',
-    time_display: evt.time_display || evt.start_time || '11:00 AM',
-    time_display_en: evt.time_display_en || evt.start_time || '11:00 AM IST',
+    end_time: cleanEndTime || null,
+    date_display: evt.date_display || formatDateGu(evt.event_date),
+    date_display_en: evt.date_display_en || formatDateEn(evt.event_date),
+    time_display: evt.time_display || (timeRange ? toGujaratiNumerals(timeRange) : preset.time_display),
+    time_display_en: evt.time_display_en || timeRange || preset.time_display_en,
     start_iso: startIso,
     end_iso: endIso,
-    map_url: evt.map_url || evt.directions_url || 'https://maps.google.com/?q=23.0805,72.6582',
-    directions_url: evt.directions_url || evt.map_url || 'https://maps.google.com/?q=23.0805,72.6582',
-    image: evt.image || '/images/palace/custom-event.webp',
-    attire: evt.attire || 'Festive Royal Attire',
+    map_url: evt.map_url || evt.directions_url || preset.map_url,
+    directions_url: evt.directions_url || evt.map_url || preset.directions_url,
+    image: evt.image || preset.image,
+    attire: evt.attire || preset.attire,
     display_order: evt.display_order ?? evt.sort_order ?? index + 1,
     is_active: evt.is_active ?? true
   }
+}
+
+/**
+ * Extracts only the columns that exist in public.groom_wedding_events
+ */
+function toDbPayload(fields) {
+  const payload = {}
+  const allowedKeys = [
+    'title',
+    'description',
+    'event_date',
+    'start_time',
+    'end_time',
+    'venue_name',
+    'venue_address',
+    'directions_url',
+    'icon_name',
+    'display_order',
+    'is_active'
+  ]
+
+  for (const key of allowedKeys) {
+    if (key in fields) {
+      if (key === 'end_time') {
+        const trimmed = String(fields.end_time || '').trim()
+        payload.end_time = trimmed.length > 0 ? trimmed : null
+      } else {
+        payload[key] = fields[key]
+      }
+    }
+  }
+  return payload
 }
 
 function getLocalDemoEvents() {
@@ -248,19 +335,7 @@ export async function createEvent(eventData) {
   }
 
   try {
-    const dbPayload = {
-      title: normalized.title,
-      description: normalized.description || '',
-      event_date: normalized.event_date,
-      start_time: normalized.start_time,
-      end_time: normalized.end_time || null,
-      venue_name: normalized.venue_name || '',
-      venue_address: normalized.venue_address || '',
-      directions_url: normalized.directions_url || '',
-      icon_name: normalized.icon_name || 'Heart',
-      display_order: normalized.display_order || 1,
-      is_active: normalized.is_active ?? true
-    }
+    const dbPayload = toDbPayload(normalized)
     const { data, error } = await supabase.from('groom_wedding_events').insert([dbPayload]).select().single()
     if (error) return { data: null, error: error.message }
     return { data: normalizeEvent(data), error: null }
@@ -274,7 +349,13 @@ export async function updateEvent(id, fields) {
     const current = getLocalDemoEvents()
     const index = current.findIndex((e) => e.id === id)
     if (index !== -1) {
-      current[index] = normalizeEvent({ ...current[index], ...fields, updated_at: new Date().toISOString() }, index)
+      const updated = { ...current[index], ...fields, updated_at: new Date().toISOString() }
+      if ('end_time' in fields && !String(fields.end_time || '').trim()) {
+        updated.end_time = null
+        updated.time_display = null
+        updated.time_display_en = null
+      }
+      current[index] = normalizeEvent(updated, index)
       saveLocalDemoEvents(current)
       return { data: current[index], isDemo: true, error: null }
     }
@@ -282,9 +363,13 @@ export async function updateEvent(id, fields) {
   }
 
   try {
+    const dbPayload = {
+      ...toDbPayload(fields),
+      updated_at: new Date().toISOString()
+    }
     const { data, error } = await supabase
       .from('groom_wedding_events')
-      .update({ ...fields, updated_at: new Date().toISOString() })
+      .update(dbPayload)
       .match({ id })
       .select()
       .single()

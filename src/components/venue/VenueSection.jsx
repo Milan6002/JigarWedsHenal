@@ -82,15 +82,6 @@ export default function VenueSection({ t }) {
             <p className="text-xs sm:text-sm text-[#2B1F1D]/80 mt-1.5 leading-relaxed">
               {t.venueMap.residenceAddress}
             </p>
-            <a
-              href="https://maps.google.com/?q=22.9865,72.6074"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#8B3A4B] mt-3 hover:underline"
-            >
-              <span>Google Maps</span>
-              <ExternalLink className="w-3.5 h-3.5 text-[#C9A55D]" />
-            </a>
           </ScrollReveal>
         </div>
       </div>

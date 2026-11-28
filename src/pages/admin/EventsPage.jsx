@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Plus, Edit2, Trash2, ArrowUp, ArrowDown, X, Calendar } from 'lucide-react'
+import { Plus, Edit2, Trash2, ArrowUp, ArrowDown, X, Calendar, AlertCircle } from 'lucide-react'
 import { useEvents } from '../../hooks/useEvents'
 
 export default function EventsPage() {
@@ -7,13 +7,14 @@ export default function EventsPage() {
   const [editingEvent, setEditingEvent] = useState(null)
   const [isModalOpen, setIsModalOpen] = useState(false)
   const [saving, setSaving] = useState(false)
+  const [errorMsg, setErrorMsg] = useState(null)
 
   const defaultForm = {
     title: '',
     description: '',
     event_date: '2026-12-13',
     start_time: '11:00 AM',
-    end_time: '01:30 PM',
+    end_time: '',
     venue_name: 'ઓલ ગુજરાત રીસર્જન્ટ ટ્રસ્ટ (Naroda)',
     venue_address: 'ડી-૫૯, ડાયમંડ પાર્ક, જી.આઈ.ડી.સી., નેશનલ હાઈવે - ૮, નરોડા, અમદાવાદ - ૩૮૨૩૩૦',
     directions_url: 'https://maps.google.com/?q=23.0805,72.6582',
@@ -25,33 +26,67 @@ export default function EventsPage() {
   const [formData, setFormData] = useState(defaultForm)
 
   const openNewModal = () => {
+    setErrorMsg(null)
     setEditingEvent(null)
     setFormData({ ...defaultForm, display_order: events.length + 1 })
     setIsModalOpen(true)
   }
 
   const openEditModal = (event) => {
+    setErrorMsg(null)
     setEditingEvent(event)
-    setFormData({ ...event })
+    setFormData({
+      title: event.title || '',
+      description: event.description || '',
+      event_date: event.event_date || '2026-12-13',
+      start_time: event.start_time || '',
+      end_time: event.end_time || '',
+      venue_name: event.venue_name || '',
+      venue_address: event.venue_address || '',
+      directions_url: event.directions_url || event.map_url || '',
+      icon_name: event.icon_name || 'Heart',
+      display_order: event.display_order ?? 1,
+      is_active: event.is_active ?? true
+    })
     setIsModalOpen(true)
   }
 
   const closeModal = () => {
     setIsModalOpen(false)
     setEditingEvent(null)
+    setErrorMsg(null)
   }
 
   const handleSubmit = async (e) => {
     e.preventDefault()
     setSaving(true)
+    setErrorMsg(null)
 
-    if (editingEvent) {
-      await editEvent(editingEvent.id, formData)
-    } else {
-      await addEvent(formData)
+    const payload = {
+      title: formData.title.trim(),
+      description: (formData.description || '').trim(),
+      event_date: formData.event_date,
+      start_time: formData.start_time.trim(),
+      end_time: formData.end_time && formData.end_time.trim() ? formData.end_time.trim() : null,
+      venue_name: (formData.venue_name || '').trim(),
+      venue_address: (formData.venue_address || '').trim(),
+      directions_url: (formData.directions_url || '').trim(),
+      icon_name: formData.icon_name || 'Heart',
+      display_order: Number(formData.display_order) || 1,
+      is_active: Boolean(formData.is_active)
     }
 
+    const res = editingEvent
+      ? await editEvent(editingEvent.id, payload)
+      : await addEvent(payload)
+
     setSaving(false)
+
+    if (res?.error) {
+      setErrorMsg(res.error)
+      return
+    }
+
     closeModal()
   }
 
@@ -161,7 +196,7 @@ export default function EventsPage() {
                         <Calendar size={13} color="#8B3A4B" /> {event.event_date}
                       </div>
                       <div style={{ fontSize: '0.78rem', color: 'var(--muted-text)' }}>
-                        {event.start_time} {event.end_time ? `– ${event.end_time}` : ''}
+                        {event.start_time}{event.end_time ? ` – ${event.end_time}` : ''}
                       </div>
                     </td>
                     <td>
@@ -203,6 +238,12 @@ export default function EventsPage() {
               </button>
             </div>
 
+            {errorMsg && (
+              <div className="admin-alert-error" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                <AlertCircle size={18} /> Failed to save event: {errorMsg}
+              </div>
+            )}
+
             <form onSubmit={handleSubmit}>
               <div className="admin-form-grid">
                 <div className="admin-form-full">
@@ -210,7 +251,7 @@ export default function EventsPage() {
                   <input
                     className="admin-input"
                     value={formData.title}
-                    onChange={(e) => setFormData({ ...formData, title: e.target.value, title_gu: e.target.value, title_en: e.target.value })}
+                    onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                     placeholder="e.g., જાન પ્રસ્થાન (Jaan Prasthan)"
                     required
                   />
@@ -253,6 +294,7 @@ export default function EventsPage() {
                     className="admin-input"
                     value={formData.end_time || ''}
                     onChange={(e) => setFormData({ ...formData, end_time: e.target.value })}
+                    placeholder="Leave blank if no end time"
                   />
                 </div>
 
@@ -294,7 +336,7 @@ export default function EventsPage() {
                   <input
                     className="admin-input"
                     value={formData.directions_url || ''}
-                    onChange={(e) => setFormData({ ...formData, directions_url: e.target.value, map_url: e.target.value })}
+                    onChange={(e) => setFormData({ ...formData, directions_url: e.target.value })}
                   />
                 </div>
 
