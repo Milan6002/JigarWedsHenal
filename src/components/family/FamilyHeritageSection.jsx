@@ -105,9 +105,15 @@ export default function FamilyHeritageSection({ t }) {
                 </h3>
               </div>
 
-              <ul className="space-y-1.5 text-xs sm:text-sm text-[#2B1F1D] leading-relaxed">
-                <li>• શ્રી હાર્દિકકુમાર વ્રજલાલ ભાલોડીયા (અ.સૌ. રવિનાબેન)</li>
-                <li>• શ્રી સાગરકુમાર રમેશભાઈ વજીફીયા (અ.સૌ. માધુરીબેન)</li>
+              <ul className="space-y-1.5 text-sm sm:text-base text-[#2B1F1D] leading-relaxed">
+                <li>• શ્રી હાર્દિકકુમાર વ્રજલાલ ભાલોડીયા</li>
+                <li className="pl-4 text-xs sm:text-sm text-[#2B1F1D]/80">
+                  અ.સૌ. રવિનાબેન હાર્દિકકુમાર ભાલોડીયા
+                </li>
+                <li>• શ્રી સાગરકુમાર રમેશભાઈ વજીફીયા</li>
+                <li className="pl-4 text-xs sm:text-sm text-[#2B1F1D]/80">
+                  અ.સૌ. માધુરીબેન સાગરકુમાર વજીફીયા
+                </li>
                 <li>• શ્રી હાર્દિકભાઈ શાંતિલાલ માકડિયા</li>
                 <li>• શ્રી સંકેતભાઈ જગદીશભાઈ માકડિયા</li>
                 <li>• શ્રી ક્રિશભાઈ જગદીશભાઈ માકડિયા</li>
